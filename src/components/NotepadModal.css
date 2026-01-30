@@ -1,0 +1,210 @@
+.notepad-modal {
+  position: fixed;
+  background: #ffffff;
+  border: 1px solid #404040;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  display: flex;
+  flex-direction: column;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: notepadFadeIn 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.notepad-modal.maximized {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.notepad-modal.dragging {
+  cursor: move;
+  user-select: none;
+  transition: none;
+}
+
+@keyframes notepadFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.notepad-titlebar {
+  height: 30px;
+  background: linear-gradient(to bottom, #ffffff, #f0f0f0);
+  border-bottom: 1px solid #d0d0d0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8px;
+  cursor: move;
+  user-select: none;
+}
+
+.notepad-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #000;
+  font-weight: 400;
+  flex: 1;
+  overflow: hidden;
+}
+
+.notepad-icon {
+  font-size: 14px;
+  line-height: 1;
+}
+
+.notepad-title span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.notepad-controls {
+  display: flex;
+  gap: 2px;
+  align-items: center;
+}
+
+.notepad-btn {
+  width: 26px;
+  height: 22px;
+  background: linear-gradient(to bottom, #fefefe, #f0f0f0);
+  border: 1px solid #b0b0b0;
+  border-radius: 2px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  color: #000;
+  transition: all 0.1s ease;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.notepad-btn:hover {
+  background: linear-gradient(to bottom, #fff, #e8f4fd);
+  border-color: #0078d7;
+}
+
+.notepad-btn:active {
+  background: linear-gradient(to bottom, #cce4f7, #e8f4fd);
+}
+
+.notepad-btn.close-btn:hover {
+  background: #e81123;
+  border-color: #e81123;
+  color: #fff;
+}
+
+.notepad-btn.close-btn:active {
+  background: #c50f1f;
+  border-color: #c50f1f;
+}
+
+.notepad-menubar {
+  height: 24px;
+  background: #f0f0f0;
+  border-bottom: 1px solid #d0d0d0;
+  display: flex;
+  align-items: center;
+  padding: 0 4px;
+  gap: 2px;
+}
+
+.notepad-menu-item {
+  padding: 4px 10px;
+  font-size: 11px;
+  color: #000;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: background 0.1s ease;
+}
+
+.notepad-menu-item:hover {
+  background: rgba(0, 120, 215, 0.1);
+}
+
+.notepad-content {
+  flex: 1;
+  overflow: hidden;
+  background: #fff;
+  padding: 0;
+}
+
+.notepad-textarea {
+  width: 100%;
+  height: 100%;
+  padding: 8px;
+  font-family: 'Consolas', 'Courier New', monospace;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #000;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  overflow: auto;
+  background: #fff;
+  border: none;
+  outline: none;
+  resize: none;
+}
+
+.notepad-textarea::-webkit-scrollbar {
+  width: 16px;
+  height: 16px;
+}
+
+.notepad-textarea::-webkit-scrollbar-track {
+  background: #f0f0f0;
+}
+
+.notepad-textarea::-webkit-scrollbar-thumb {
+  background: #c0c0c0;
+  border: 3px solid #f0f0f0;
+}
+
+.notepad-textarea::-webkit-scrollbar-thumb:hover {
+  background: #a0a0a0;
+}
+
+.notepad-textarea::-webkit-scrollbar-corner {
+  background: #f0f0f0;
+}
+
+.notepad-statusbar {
+  height: 22px;
+  background: #f0f0f0;
+  border-top: 1px solid #d0d0d0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 8px;
+  gap: 16px;
+}
+
+.statusbar-info {
+  font-size: 11px;
+  color: #000;
+}
+
+/* Clickable links in notepad content */
+.notepad-link {
+  color: #0066cc;
+  text-decoration: underline;
+  cursor: pointer;
+  transition: color 0.1s ease;
+}
+
+.notepad-link:hover {
+  color: #004499;
+  text-decoration: none;
+}
+
+.notepad-link:active {
+  color: #003366;
+}

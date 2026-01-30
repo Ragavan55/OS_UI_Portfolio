@@ -1,0 +1,211 @@
+.taskbar-logo-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 2.5px;
+  width: 22px;
+  height: 22px;
+  margin: 0 auto;
+}
+.taskbar-logo-square {
+  width: 100%;
+  height: 100%;
+  border-radius: 2px;
+  box-shadow: 0 0 2px #0078d7;
+}
+.taskbar-logo-square1 {
+  background: linear-gradient(135deg, #00a8e8 60%, #0091ea 100%);
+}
+.taskbar-logo-square2 {
+  background: linear-gradient(135deg, #0091ea 60%, #0078d7 100%);
+}
+.taskbar-logo-square3 {
+  background: linear-gradient(135deg, #0091ea 60%, #00a8e8 100%);
+}
+.taskbar-logo-square4 {
+  background: linear-gradient(135deg, #0078d7 60%, #0091ea 100%);
+}
+.taskbar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 40px;
+  background: linear-gradient(to bottom, rgba(30, 30, 30, 0.95), rgba(20, 20, 20, 0.98));
+  backdrop-filter: blur(20px);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  padding: 0;
+  z-index: 10000;
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.start-button {
+  width: 56px;
+  height: 44px;
+  background: linear-gradient(to bottom, #222 90%, #111 100%);
+  border: none;
+  border-right: 1.5px solid rgba(255, 255, 255, 0.13);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: box-shadow 0.2s, background 0.2s;
+  padding: 0;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.18);
+  position: relative;
+  z-index: 2;
+  overflow: hidden;
+}
+
+.start-button:hover {
+  background: linear-gradient(to bottom, rgba(50, 50, 50, 0.9), rgba(40, 40, 40, 0.9));
+}
+
+.start-button:active {
+  background: linear-gradient(to bottom, rgba(30, 30, 30, 0.9), rgba(20, 20, 20, 0.9));
+}
+
+.windows-logo {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+}
+
+.logo-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 2.5px;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+}
+
+.logo-square {
+  background: linear-gradient(135deg, #0091ea 60%, #0078d7 100%);
+  border-radius: 2px;
+  box-shadow: 0 0 2px #0078d7;
+  width: 100%;
+  height: 100%;
+}
+
+.taskbar-items {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0 4px;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.taskbar-items::-webkit-scrollbar {
+  height: 3px;
+}
+
+.taskbar-items::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.taskbar-items::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 2px;
+}
+
+.taskbar-item {
+  height: 32px;
+  min-width: 120px;
+  max-width: 200px;
+  padding: 0 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid transparent;
+  border-radius: 2px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+  color: #fff;
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.taskbar-item:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.taskbar-item.active {
+  background: rgba(0, 120, 215, 0.3);
+  border-color: rgba(0, 120, 215, 0.5);
+  box-shadow: inset 0 -2px 0 #0078d7;
+}
+
+.taskbar-item.minimized {
+  background: rgba(255, 255, 255, 0.03);
+  opacity: 0.8;
+}
+
+.taskbar-icon {
+  font-size: 16px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.taskbar-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+}
+
+.system-tray {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 12px;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.2);
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font-size: 11px;
+}
+
+.tray-icon {
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0.8;
+  transition: opacity 0.2s ease;
+}
+
+.tray-icon:hover {
+  opacity: 1;
+}
+
+.tray-time {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  line-height: 1.2;
+  cursor: pointer;
+  padding: 2px 0;
+}
+
+.tray-time .time {
+  font-weight: 500;
+}
+
+.tray-time .date {
+  font-size: 10px;
+  opacity: 0.8;
+}
